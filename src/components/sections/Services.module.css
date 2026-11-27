@@ -1,0 +1,120 @@
+.cardSection,
+.cardSection + :global(.section--blue.section--wave-top) {
+  --services-surface: #f2f3f5;
+}
+
+.cardSection {
+  background: var(--services-surface);
+}
+
+.cardSection + :global(.section--blue.section--wave-top) {
+  --wave-from: var(--services-surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 2.8vw, 40px);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 6vw, 88px);
+  aspect-ratio: 1;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  border-radius: 50%;
+  background: #fcf0e9;
+  color: var(--orange-ink);
+}
+
+.icon svg {
+  width: clamp(30px, 3vw, 42px);
+  height: auto;
+}
+
+.card h3 {
+  font-size: clamp(1.25rem, 1.65vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.card p {
+  margin-block: 16px 24px;
+  color: var(--mist);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.link {
+  margin-top: auto;
+}
+
+.aboutCard {
+  background: var(--navy-deep);
+  color: var(--white);
+}
+
+.aboutLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  color: var(--orange);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aboutCard h3 {
+  max-width: 12ch;
+  color: var(--white);
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.aboutCard p {
+  color: var(--mist-light);
+}
+
+.aboutLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: var(--orange);
+  color: var(--navy-deep);
+  font-weight: 600;
+  transition: background 160ms ease;
+}
+
+.aboutLink:hover {
+  background: var(--white);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

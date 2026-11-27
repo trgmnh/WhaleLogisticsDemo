@@ -1,0 +1,91 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(56px, 5vw, 80px) clamp(80px, 8vw, 140px);
+  background: radial-gradient(ellipse at 50% 48%, #fff 25%, #f4f5f7 68%, #edeef2 100%);
+  color: var(--navy);
+  text-align: center;
+}
+.inner {
+  width: min(1480px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  color: var(--mist);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.label img {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.title {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.title span {
+  color: var(--orange);
+}
+.description {
+  max-width: 70ch;
+  margin: 24px auto 0;
+  color: var(--mist);
+  font-size: clamp(1rem, 1.65vw, 1.5rem);
+  line-height: 1.6;
+}
+.actions {
+  margin-top: 28px;
+}
+.visual {
+  position: relative;
+  max-width: 1200px;
+  margin: 24px auto 0;
+  isolation: isolate;
+}
+.visual::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 25% -6% 17% 58%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 18px,
+    rgba(94, 114, 130, 0.1) 21px 24px,
+    transparent 28px 44px
+  );
+  filter: blur(5px);
+  mask-image: linear-gradient(to right, #000, transparent);
+}
+.truck {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 600px) {
+  .inner {
+    width: calc(100% - 32px);
+  }
+  .label {
+    gap: 16px;
+  }
+  .title span {
+    display: block;
+  }
+  .description {
+    max-width: 32ch;
+    margin-top: 20px;
+  }
+}

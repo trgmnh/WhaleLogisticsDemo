@@ -1,0 +1,75 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  animation: uncover 0s 5.5s forwards;
+}
+
+script:not([data-show-intro]) + .screen {
+  display: none;
+}
+
+.loadingTrack {
+  position: absolute;
+  top: calc(50% + clamp(48px, 6vw, 72px) + 22px);
+  width: 76px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 18%);
+  transition: opacity 160ms ease-out;
+}
+
+.loadingTrack::after {
+  content: '';
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: var(--orange);
+  animation: loadingSweep 950ms ease-in-out infinite;
+}
+
+.mark[data-revealing] + .loadingTrack {
+  opacity: 0;
+}
+
+@keyframes loadingSweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(240%);
+  }
+}
+
+.mark {
+  display: block;
+  width: clamp(96px, 12vw, 144px);
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 52%;
+}
+
+.backing {
+  transition: opacity 180ms ease-out;
+}
+
+.mark[data-revealing] .backing {
+  opacity: 0;
+}
+
+@keyframes uncover {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none), print {
+  .screen {
+    display: none;
+  }
+}

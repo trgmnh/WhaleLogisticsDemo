@@ -1,0 +1,28 @@
+.stories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: clamp(48px, 7vw, 96px);
+}
+.story {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+}
+.photo {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.story h2 {
+  color: var(--navy);
+}
+.story p {
+  max-width: 60ch;
+  color: var(--mist);
+}
+@media (max-width: 760px) {
+  .stories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,32 @@
+.quote {
+  position: relative;
+  padding-left: 2em;
+  font-size: var(--about-quote-size);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  max-width: none;
+}
+.quote::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.12em;
+  left: 0;
+  color: var(--orange);
+  font-size: 3em;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+.quote span {
+  opacity: 0.14;
+}
+.highlight {
+  color: var(--orange);
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote span {
+    opacity: 1;
+  }
+}

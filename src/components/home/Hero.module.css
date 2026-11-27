@@ -1,0 +1,183 @@
+.hero {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--header-h);
+  background-color: white;
+  background-image: url('/images/suspended-containers-hero-c6b87b52.webp');
+  background-attachment: fixed;
+  background-position: center 55%;
+  background-size: cover;
+  color: var(--navy-deep);
+  text-align: center;
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2vh, 28px) 16px;
+}
+.copy {
+  width: min(61vw, 880px);
+  min-width: 0;
+}
+.awards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 24px);
+  margin: clamp(16px, 2.5vh, 28px) auto 0;
+}
+.awardsLogo {
+  display: block;
+  width: clamp(125px, 12vw, 168px);
+  height: auto;
+}
+.awardsDivider {
+  width: 1px;
+  height: clamp(36px, 5vh, 48px);
+  background: var(--line);
+}
+.awardsDcn {
+  display: block;
+  width: clamp(105px, 10vw, 132px);
+  height: auto;
+}
+.eyebrow {
+  margin-bottom: clamp(8px, 1.8vh, 20px);
+  color: var(--orange-ink);
+  font-size: clamp(0.84rem, 1.2vw, 1rem);
+  font-weight: 700;
+}
+.slides {
+  display: grid;
+}
+.slide {
+  grid-area: 1 / 1;
+  align-self: center;
+  visibility: hidden;
+}
+.slide[data-active='true'] {
+  visibility: visible;
+  animation: reveal 350ms ease-out both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.headline {
+  text-wrap: balance;
+  white-space: pre-line;
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, min(6.5vw, 11vh), 6.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  color: inherit;
+}
+.headline em {
+  color: var(--orange);
+  font-style: normal;
+}
+.description {
+  margin: clamp(10px, 2vh, 22px) auto 0;
+  max-width: 60ch;
+  text-wrap: balance;
+  font-size: clamp(1rem, 1.35vw, 1.35rem);
+  line-height: 1.5;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: clamp(5px, 1.6vh, 20px);
+}
+.indicator {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 26px;
+  padding: 0;
+}
+.indicator::before {
+  content: '';
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: #a6b2bf;
+}
+.indicator[aria-current='true']::before {
+  background: var(--orange-ink);
+}
+.discovery {
+  width: min(100%, 680px);
+  margin: clamp(12px, 2.4vh, 32px) auto 0;
+}
+.lookup {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 14px;
+  padding: 10px 13px 10px 20px;
+  border: 1px solid #e3e3e3;
+  border-radius: 36px;
+  background: white;
+  box-shadow: 0 5px 20px rgb(10 26 42 / 6%);
+  font-size: 0.94rem;
+}
+.lookup:hover {
+  border-color: var(--orange);
+}
+.lookup svg {
+  flex-shrink: 0;
+  color: var(--orange-ink);
+}
+.hint {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+  color: var(--mist);
+}
+.go {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--orange-ink);
+  color: white;
+}
+.go svg {
+  color: inherit;
+}
+@media (max-width: 700px) {
+  .hero {
+    background-attachment: fixed;
+    background-position: center top;
+    background-size: auto 100dvh;
+    background-repeat: no-repeat;
+  }
+  .copy {
+    width: 100%;
+    background: rgb(255 255 255 / 85%);
+  }
+  .headline {
+    font-size: clamp(2.6rem, 8vw, 3.5rem);
+  }
+  .hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide[data-active='true'] {
+    animation: none;
+  }
+}

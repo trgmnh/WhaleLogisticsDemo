@@ -1,0 +1,122 @@
+.introduction {
+  text-align: center;
+}
+
+.introCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.introCopy :global(.label) {
+  justify-content: center;
+}
+
+.introCopy h2 {
+  max-width: 22ch;
+}
+
+.introCopy > p {
+  max-width: 68ch;
+  margin-top: 24px;
+}
+
+.introFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+}
+
+.module {
+  background: var(--white);
+}
+
+.reverse {
+  background: rgba(11, 27, 42, 0.04);
+}
+
+.module.dark {
+  background: var(--navy);
+}
+
+.dark h2 {
+  color: var(--white);
+}
+
+.dark .moduleCopy > p,
+.dark .points {
+  color: var(--mist-light);
+}
+
+.module.dark + :global(.quote) {
+  --wave-from: var(--navy);
+}
+
+.moduleLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+}
+
+.moduleImage {
+  min-width: 0;
+}
+
+.moduleCopy {
+  min-width: 0;
+}
+
+.moduleCopy > :global(.block-illustration) {
+  margin-bottom: 24px;
+}
+
+.moduleCopy > p {
+  margin-top: 24px;
+}
+
+.reverse .moduleImage {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.reverse .moduleCopy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.points {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+  padding-left: 20px;
+  list-style: disc;
+  color: var(--mist);
+}
+
+.points li::marker {
+  color: var(--orange);
+}
+
+@media (max-width: 799px) {
+  .moduleLayout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .reverse .moduleImage,
+  .reverse .moduleCopy {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
