@@ -1,24 +1,24 @@
 .reveal {
   display: block;
 }
-.reveal[data-ready='true']:not([data-visible='true']) {
+.content[data-ready='true']:not([data-visible='true']) {
   clip-path: inset(0 0 100%);
   opacity: 0;
   transform: translateY(0.35em);
 }
-.reveal[data-ready='true'] {
+.content[data-ready='true'] {
   transition:
     clip-path 780ms cubic-bezier(0.16, 1, 0.3, 1) var(--roll-up-delay, 0ms),
     opacity 480ms ease var(--roll-up-delay, 0ms),
     transform 780ms cubic-bezier(0.16, 1, 0.3, 1) var(--roll-up-delay, 0ms);
 }
-.reveal[data-visible='true'] {
+.content[data-visible='true'] {
   clip-path: inset(0);
   opacity: 1;
   transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .content {
     clip-path: none !important;
     opacity: 1 !important;
     transform: none !important;

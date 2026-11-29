@@ -61,6 +61,7 @@
   color: var(--orange);
   font-family: var(--font-display);
   font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
 }

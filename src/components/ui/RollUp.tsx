@@ -34,7 +34,7 @@ export function RollUp({
         setVisible(true)
         observer.disconnect()
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0, rootMargin: '0px' },
     )
 
     observer.observe(target)
@@ -42,14 +42,15 @@ export function RollUp({
   }, [])
 
   return (
-    <div
-      ref={element}
-      className={`${styles.reveal} ${className}`}
-      data-ready={ready || undefined}
-      data-visible={visible || undefined}
-      style={{ '--roll-up-delay': `${delay}ms` } as React.CSSProperties}
-    >
-      {children}
+    <div ref={element} className={`${styles.reveal} ${className}`}>
+      <div
+        className={styles.content}
+        data-ready={ready || undefined}
+        data-visible={visible || undefined}
+        style={{ '--roll-up-delay': `${delay}ms` } as React.CSSProperties}
+      >
+        {children}
+      </div>
     </div>
   )
 }

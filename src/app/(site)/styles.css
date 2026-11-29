@@ -2137,6 +2137,7 @@ input[type='reset'],
   margin-bottom: 12px;
 }
 .page-hero__title {
+  color: var(--white);
   font-size: clamp(2rem, 1.4rem + 3vw, 4.5rem);
   max-width: 28ch;
 }
