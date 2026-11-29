@@ -344,3 +344,73 @@ export const defaultHero: HeroContent = {
     { icon: 'warehouse', title: 'Warehousing', subtitle: 'Secure and efficient storage' },
   ],
 }
+
+/** About page: "Whale at a glance" company facts. */
+export type GlanceFact = { label: string; text: string }
+
+export const aboutGlance = {
+  intro:
+    'SOS Consultants joined Whale in December 2024. The SOS brand and team continue from Brighton East, Melbourne.',
+  facts: [
+    {
+      label: 'Company',
+      text: `${company.legalName}, ABN ${company.abn}`,
+    },
+    {
+      label: 'What we do',
+      text: 'Freight forwarding and customs brokerage: sea freight (FCL and LCL), air freight, customs clearance, rail and road transport, exports and cargo insurance',
+    },
+    {
+      label: 'Speciality',
+      text: 'Imports into Australia, especially China to the east coast',
+    },
+    {
+      label: 'Offices',
+      text: 'Caringbah, Sydney (head office) and Essendon North, Melbourne',
+    },
+    {
+      label: 'Founded',
+      text: '2015, by Managing Director Ryan Cummings. Australian owned',
+    },
+    {
+      label: 'Recognition',
+      text: 'Freight Forwarder of the Year 2025, DCN Awards',
+    },
+  ] as GlanceFact[],
+}
+
+/** About page: "Our people" section and careers band. */
+export const aboutPeople = {
+  lede: 'Key account managers, licensed customs brokers, bookings, transport and technology specialists in Sydney and Melbourne. Every profile shows what that person looks after and the technology that backs them up.',
+  teamLink: { label: 'Show the whole team', href: companyPages.team.href } as NavLink,
+  linkedinLink: {
+    label: 'Follow Whale on LinkedIn',
+    href: company.linkedin,
+    external: true,
+  } as NavLink,
+  cards: [
+    {
+      title: 'Our Caringbah head office',
+      image: '/images/bookings-team.webp',
+      alt: 'Whale Logistics staff working at laptops around a long boardroom table',
+      href: '/contact',
+    },
+    {
+      title: 'Innovation Team with UOW students',
+      image: '/images/developer.webp',
+      alt: 'A student coding on a laptop at the Whale and UOW hackathon',
+      href: `${companyPages.partners.href}#university-of-wollongong`,
+    },
+    {
+      title: 'Future of Freight events',
+      image: '/images/event.webp',
+      alt: 'Guests mingling at a Whale Logistics industry event',
+      href: '/resources/events',
+    },
+  ],
+  careers: {
+    title: 'Careers at Whale',
+    text: 'Freight people who want better tools, and tech people who want real problems. Based in Caringbah, Sydney, with team members in Melbourne.',
+    link: { label: 'See open roles', href: companyPages.careers.href } as NavLink,
+  },
+}

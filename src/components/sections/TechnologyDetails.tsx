@@ -4,6 +4,7 @@ import { company, techTools } from '@/content/site'
 import { BlockIllustration } from '@/components/ui/BlockIllustration'
 import { Label } from '@/components/ui/Label'
 import { SlantFrame } from '@/components/ui/SlantFrame'
+import { WhaleMark } from '@/components/ui/WhaleMark'
 import styles from './TechnologyDetails.module.css'
 
 const moduleDetails = {
@@ -92,6 +93,7 @@ export function TechnologyDetails() {
             className={`section ${styles.module} ${index % 2 === 1 ? styles.reverse : ''} ${index === techTools.length - 1 ? styles.dark : ''}`}
             aria-labelledby={titleId}
           >
+            {index === techTools.length - 1 ? <WhaleMark /> : null}
             <div className={`container ${styles.moduleLayout}`}>
               <SlantFrame
                 src={details.image}

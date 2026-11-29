@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react'
 
 import { PageHero } from '@/components/sections/PageHero'
 import { Label } from '@/components/ui/Label'
+import { WhaleMark } from '@/components/ui/WhaleMark'
 import { companyPages } from '@/content/companyPages'
 import { resourcePages } from '@/content/resources'
 
@@ -123,6 +124,7 @@ export default function PartnersPage() {
       </section>
 
       <section className="section section--navy" aria-labelledby="partner-contact-title">
+        <WhaleMark />
         <div className={`container ${styles.contact}`}>
           <div>
             <Label>Partner with Whale</Label>

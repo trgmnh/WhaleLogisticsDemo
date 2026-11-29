@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { PageDirectory } from '@/components/layout/PageDirectory'
+import { WhaleMark } from '@/components/ui/WhaleMark'
 import { resourcePages } from '@/content/resources'
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function ResourcesPage() {
         aria-labelledby="resources-title"
       >
         <div className="ribs" aria-hidden="true" />
+        <WhaleMark />
         <div className="container">
           <h1 id="resources-title" className="display page-hero__title">
             Resources

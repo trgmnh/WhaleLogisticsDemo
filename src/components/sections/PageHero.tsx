@@ -1,4 +1,5 @@
 import { Label } from '@/components/ui/Label'
+import { WhaleMark } from '@/components/ui/WhaleMark'
 
 type Props = {
   eyebrow: string
@@ -11,6 +12,7 @@ export function PageHero({ eyebrow, title, lede, children }: Props) {
   return (
     <section className="section section--navy page-hero" aria-labelledby="page-title">
       <div className="ribs" aria-hidden="true" />
+      <WhaleMark />
       <div className="container">
         <Label>{eyebrow}</Label>
         <h1 id="page-title" className="display page-hero__title">

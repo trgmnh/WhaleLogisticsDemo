@@ -1,6 +1,13 @@
 .page {
+  position: relative;
+  isolation: isolate;
   background: var(--navy);
   color: var(--white);
+}
+/* Whale watermark: start it below the fixed header. */
+.mark {
+  --whale-mark-top: calc(var(--header-h) + 24px);
+  --whale-mark-top-sm: calc(var(--header-h) + 8px);
 }
 
 .story {

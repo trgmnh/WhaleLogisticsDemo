@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { About } from '@/components/sections/About'
+import { CompanyGlance } from '@/components/sections/CompanyGlance'
 import { Mvv } from '@/components/sections/Mvv'
+import { OurPeople } from '@/components/sections/OurPeople'
 import { PageHero } from '@/components/sections/PageHero'
 import { QuoteSection } from '@/components/sections/QuoteSection'
 import { Recognition } from '@/components/sections/Recognition'
@@ -28,8 +30,10 @@ export default function AboutPage() {
       </PageHero>
       <TrustStrip />
       <About />
-      <Mvv compact />
-      <Recognition />
+      <Mvv />
+      <CompanyGlance />
+      <OurPeople />
+      <Recognition showMark={false} />
       <QuoteSection />
     </>
   )

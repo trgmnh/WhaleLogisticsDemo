@@ -1,0 +1,39 @@
+/* Decorative whale tail (the logo mark) as a dim white watermark. */
+.clip {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  /* Lets a placement size the mark from the section's own height (cqh) and width (cqw). */
+  container-type: size;
+}
+
+.mark {
+  position: absolute;
+  top: var(--whale-mark-top, clamp(-80px, -4vw, -32px));
+  right: var(--whale-mark-right, clamp(-120px, -6vw, -48px));
+  bottom: var(--whale-mark-bottom, auto);
+  left: var(--whale-mark-left, auto);
+  width: var(--whale-mark-size, clamp(240px, 30vw, 400px));
+  aspect-ratio: 1;
+  background: var(--white);
+  opacity: var(--whale-mark-opacity, 0.12);
+  -webkit-mask: url('/brand/tail.png') center / contain no-repeat;
+  mask: url('/brand/tail.png') center / contain no-repeat;
+}
+
+.mark[data-placement='center-right'] {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Small screens: shrink it so it stays clear of headings and buttons. */
+@media (max-width: 600px) {
+  .mark {
+    width: var(--whale-mark-size-sm, 140px);
+    top: var(--whale-mark-top-sm, -36px);
+    right: var(--whale-mark-right-sm, -48px);
+  }
+}

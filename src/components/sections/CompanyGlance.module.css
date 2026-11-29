@@ -1,0 +1,52 @@
+/* About page: "Whale at a glance". Intro on the left, ruled facts table on the right. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 120px);
+  align-items: start;
+}
+
+.copy :global(.h2) {
+  max-width: 14ch;
+}
+.intro {
+  margin-top: 24px;
+  max-width: 44ch;
+}
+
+.facts {
+  border-top: 1px solid var(--line);
+}
+.fact {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.32fr) minmax(0, 1fr);
+  gap: 24px;
+  padding-block: clamp(16px, 1.8vw, 22px);
+  border-bottom: 1px solid var(--line);
+}
+.fact dt {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.fact dd {
+  margin: 0;
+  color: var(--mist);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

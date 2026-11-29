@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 
 import { Label } from '@/components/ui/Label'
 import { CountUp } from '@/components/ui/CountUp'
+import { WhaleMark } from '@/components/ui/WhaleMark'
 import { companyPages } from '@/content/companyPages'
 import styles from './Recognition.module.css'
 
@@ -25,12 +26,20 @@ const stats = [
   { value: '26', text: 'teams, each with a working demo' },
 ]
 
-export function Recognition({ showWave = true }: { showWave?: boolean }) {
+export function Recognition({
+  showWave = true,
+  showMark = true,
+}: {
+  showWave?: boolean
+  /** Dim whale watermark in the top-right corner. Off on the About page. */
+  showMark?: boolean
+}) {
   return (
     <section
       className={`section section--blue${showWave ? ' section--wave-top' : ''}`}
       aria-labelledby="recog-title"
     >
+      {showMark ? <WhaleMark /> : null}
       <div className={`container ${styles.grid}`}>
         <div className={styles.intro}>
           <div>

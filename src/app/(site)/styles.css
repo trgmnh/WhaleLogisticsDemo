@@ -1828,6 +1828,39 @@ h2 em {
   position: relative;
   z-index: 1;
 }
+/* Very faint whale watermark at the bottom right, centred on the legal links row
+   (Terms and conditions ... LinkedIn): that row is ~320px wide, its middle 42px above
+   the footer's bottom edge and 160px in from the container's right edge. The circle's
+   lower half runs past the bottom of the page. Sizes are capped to stay 50px clear of
+   the newsletter form; keep them in step with the divider-line insets below. */
+.site-footer__mark {
+  --whale-mark-opacity: 0.05;
+  --fm-container: min(1280px, calc(100cqw - clamp(40px, 8vw, 128px)));
+  --fm-gutter: calc((100cqw - var(--fm-container)) / 2);
+  --whale-mark-size: 548px;
+  --whale-mark-top: auto;
+  --whale-mark-bottom: calc(42px - var(--whale-mark-size) / 2);
+  --whale-mark-right: calc(var(--fm-gutter) + 160px - var(--whale-mark-size) / 2);
+}
+/* Form drops to a full row on the left (max 520px wide, 270px above the bottom). */
+@media (max-width: 1180px) {
+  .site-footer__mark {
+    --whale-mark-size: max(var(--fm-container) - 555px, 353px);
+  }
+}
+/* Below ~814px the legal links wrap under the copyright line, flush left: follow them. */
+@media (max-width: 813px) {
+  .site-footer__mark {
+    --whale-mark-size: 380px;
+    --whale-mark-right: auto;
+    --whale-mark-left: calc(var(--fm-gutter) + 160px - var(--whale-mark-size) / 2);
+  }
+}
+@media (max-width: 600px) {
+  .site-footer__mark {
+    display: none;
+  }
+}
 .site-footer__grid {
   display: grid;
   grid-template-columns: 1.5fr repeat(3, 1fr) 1.5fr;
@@ -1910,9 +1943,50 @@ h2 em {
   gap: 24px 56px;
   margin-top: 64px;
   padding-block: 28px;
-  border-block: 1px solid var(--line-light);
+  position: relative;
+  /* Lines are drawn by ::before/::after so they can stop 20px short of the whale mark. */
+  border-block: 1px solid transparent;
   font-family: var(--font-display);
   font-size: 0.8125rem;
+}
+/* Divider lines (solid --line-light on navy). They end 20px before the whale mark's
+   edge: the mark is centred 160px in from the container's right edge. */
+.site-footer__partners {
+  --fl-start: 0px;
+  --fl-end: calc(160px + 548px / 2 + 20px);
+}
+.site-footer__partners::before,
+.site-footer__partners::after {
+  content: '';
+  position: absolute;
+  left: var(--fl-start);
+  right: var(--fl-end);
+  height: 1px;
+  background: #2e3d4a;
+  pointer-events: none;
+}
+.site-footer__partners::before {
+  top: -1px;
+}
+.site-footer__partners::after {
+  bottom: -1px;
+}
+@media (max-width: 1180px) {
+  .site-footer__partners {
+    --fl-end: calc(160px + max(100% - 555px, 353px) / 2 + 20px);
+  }
+}
+/* Mark centred on the left-aligned links here: lines start 20px after its right edge. */
+@media (max-width: 813px) {
+  .site-footer__partners {
+    --fl-start: calc(160px + 380px / 2 + 20px);
+    --fl-end: 0px;
+  }
+}
+@media (max-width: 600px) {
+  .site-footer__partners {
+    --fl-start: 0px;
+  }
 }
 .site-footer__partners div {
   display: flex;
@@ -2132,6 +2206,11 @@ input[type='reset'],
   padding-block: calc(var(--header-h) + clamp(20px, 4vw, 40px)) clamp(48px, 6vw, 80px);
   background:
     radial-gradient(120% 80% at 85% 10%, rgba(11, 27, 42, 0.65), transparent 60%), var(--navy-deep);
+}
+/* Whale watermark: start it below the fixed header. */
+.page-hero {
+  --whale-mark-top: calc(var(--header-h) + 8px);
+  --whale-mark-top-sm: calc(var(--header-h) + 8px);
 }
 .page-hero .label {
   margin-bottom: 12px;

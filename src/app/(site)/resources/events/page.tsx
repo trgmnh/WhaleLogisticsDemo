@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { Label } from '@/components/ui/Label'
+import { WhaleMark } from '@/components/ui/WhaleMark'
 import { resourcePages } from '@/content/resources'
 import styles from './events.module.css'
 
@@ -39,6 +40,7 @@ const pathways = [
 export default function EventsPage() {
   return (
     <div className={styles.page}>
+      <WhaleMark className={styles.mark} />
       <section className={styles.story} aria-labelledby="hackathon-title">
         <div className="container">
           <Label>Whale × UOW · Hackathon 01</Label>

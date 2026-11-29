@@ -8,6 +8,7 @@ import { useEffect, useRef } from 'react'
 
 import { Label } from '@/components/ui/Label'
 import { RollUp } from '@/components/ui/RollUp'
+import { WhaleMark } from '@/components/ui/WhaleMark'
 import styles from './HowItWorks.module.css'
 
 const stages = [
@@ -129,6 +130,7 @@ export function HowItWorks() {
 
   return (
     <section className={`${styles.section} section--wave-top`} aria-labelledby="how-title">
+      <WhaleMark />
       <div className="container">
         <Label>How it works</Label>
         <div className={styles.heading}>

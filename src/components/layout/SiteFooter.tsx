@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { company } from '@/content/site'
 import { getFooter } from '@/lib/cms'
 import { SmartLink } from '@/components/ui/SmartLink'
+import { WhaleMark } from '@/components/ui/WhaleMark'
 
 import { BriefingForm } from '@/components/forms/BriefingForm'
 
@@ -13,6 +14,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="site-footer">
+      <WhaleMark className="site-footer__mark" />
       <div className="container">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
