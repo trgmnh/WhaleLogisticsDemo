@@ -9,7 +9,6 @@ export function Mvv({ compact = false }: { compact?: boolean }) {
       <section className="mvv-strip" aria-label="Our mission, vision and values">
         <div className="container mvv-strip__grid">
           <article className="mvv-strip__item">
-            <BlockIllustration name="mission" />
             <div>
               <h2>Our mission</h2>
               <p>
@@ -19,14 +18,12 @@ export function Mvv({ compact = false }: { compact?: boolean }) {
             </div>
           </article>
           <article className="mvv-strip__item">
-            <BlockIllustration name="vision" />
             <div>
               <h2>Our vision</h2>
               <p>To be the most respected freight forwarder in the region.</p>
             </div>
           </article>
           <article className="mvv-strip__item">
-            <BlockIllustration name="capacity" />
             <div>
               <h2>Our values</h2>
               <p>Integrity, Teamwork, Innovation and Excellence.</p>
