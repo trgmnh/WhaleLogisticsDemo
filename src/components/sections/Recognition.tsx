@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 import { Label } from '@/components/ui/Label'
+import { CountUp } from '@/components/ui/CountUp'
 import { companyPages } from '@/content/companyPages'
 import styles from './Recognition.module.css'
 
@@ -43,7 +44,9 @@ export function Recognition({ showWave = true }: { showWave?: boolean }) {
             <dl className={styles.stats}>
               {stats.map((s) => (
                 <div key={s.value}>
-                  <dt>{s.value}</dt>
+                  <dt>
+                    <CountUp value={Number(s.value)} />
+                  </dt>
                   <dd>{s.text}</dd>
                 </div>
               ))}

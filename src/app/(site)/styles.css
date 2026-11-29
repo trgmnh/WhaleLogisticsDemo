@@ -134,12 +134,18 @@ h5,
 h6 {
   font-family: var(--font-display);
   font-weight: 600;
+  color: var(--navy);
 }
 h1 {
   font-weight: 800;
 }
 h2 {
-  font-weight: 700;
+  font-weight: 800;
+}
+h1 em,
+h2 em {
+  color: var(--orange);
+  font-style: normal;
 }
 .display,
 .h2,
@@ -161,10 +167,6 @@ h2 {
   color: var(--navy);
   max-width: 20ch;
   text-wrap: balance;
-}
-.h2 em {
-  color: var(--orange);
-  font-style: normal;
 }
 .h3 {
   font-family: var(--font-display);

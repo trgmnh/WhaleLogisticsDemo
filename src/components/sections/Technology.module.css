@@ -22,7 +22,7 @@
   color: var(--orange);
   margin-right: 0.08em;
 }
-.copy > p {
+.descriptionReveal {
   margin-top: 24px;
 }
 .cta {

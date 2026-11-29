@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { ServiceContent } from '@/content/site'
 import { ContainerIcon, PlaneIcon, ShieldIcon, ShipIcon, TruckIcon } from '@/components/ui/Icons'
 import { Label } from '@/components/ui/Label'
+import { RollUp } from '@/components/ui/RollUp'
 
 import styles from './Services.module.css'
 import { ServicesTabs } from './ServicesTabs'
@@ -34,17 +35,21 @@ export function Services({
         <header className="section-head">
           <div>
             <Label>Services</Label>
-            <h2 id="services-title" className="h2">
-              What we <em>do.</em>
-              <br />
-              Who does it.
-            </h2>
+            <RollUp>
+              <h2 id="services-title" className="h2">
+                What we <em>do.</em>
+                <br />
+                Who does it.
+              </h2>
+            </RollUp>
           </div>
-          <p className="lede">
-            Freight forwarding, customs brokerage and transport for Australian importers and
-            exporters. Every service has a named team behind it and technology watching over it, so
-            you always know who to call.
-          </p>
+          <RollUp delay={120}>
+            <p className="lede">
+              Freight forwarding, customs brokerage and transport for Australian importers and
+              exporters. Every service has a named team behind it and technology watching over it,
+              so you always know who to call.
+            </p>
+          </RollUp>
         </header>
         {showCards ? (
           <ul className={styles.grid} role="list">

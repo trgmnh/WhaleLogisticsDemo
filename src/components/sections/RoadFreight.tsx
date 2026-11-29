@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import styles from './RoadFreight.module.css'
+import { RollUp } from '@/components/ui/RollUp'
 
 export function RoadFreight() {
   return (
@@ -11,17 +12,23 @@ export function RoadFreight() {
           <Image src="/brand/tail.png" alt="" width={24} height={24} />
           Road freight
         </p>
-        <h2 id="road-freight-title" className={styles.title}>
-          Every mile. <span>Every delivery.</span>
-        </h2>
-        <p className={styles.description}>
-          Reliable road transport that keeps your cargo moving safely and on time.
-        </p>
-        <div className={styles.actions}>
-          <Link href="/contact" className="text-link">
-            Get a quote
-          </Link>
-        </div>
+        <RollUp>
+          <h2 id="road-freight-title" className={styles.title}>
+            Every mile. <span>Every delivery.</span>
+          </h2>
+        </RollUp>
+        <RollUp delay={100}>
+          <p className={styles.description}>
+            Reliable road transport that keeps your cargo moving safely and on time.
+          </p>
+        </RollUp>
+        <RollUp delay={180}>
+          <div className={styles.actions}>
+            <Link href="/contact" className="text-link">
+              Get a quote
+            </Link>
+          </div>
+        </RollUp>
         <div className={styles.visual}>
           <Image
             className={styles.truck}

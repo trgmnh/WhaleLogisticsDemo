@@ -1,3 +1,52 @@
+.leader {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 96px);
+  padding-block: clamp(56px, 7vw, 100px);
+  border-bottom: 1px solid var(--line);
+}
+.leaderPortrait {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.leaderName {
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.leaderRole {
+  margin-top: 14px;
+  color: var(--mist);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.leaderRole::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-block: 28px;
+  background: var(--orange);
+}
+.leaderIntroduction {
+  max-width: 48ch;
+  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+}
+.leaderBiography {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+  max-width: 60ch;
+  color: var(--mist);
+  font-size: 1rem;
+  line-height: 1.75;
+}
 .directory {
   display: grid;
   grid-template-columns: minmax(180px, 0.8fr) minmax(0, 3fr);
@@ -55,6 +104,15 @@
 .role {
   font-size: 0.95rem;
   color: var(--mist);
+}
+@media (max-width: 860px) {
+  .leader {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .leaderPortrait {
+    max-width: 480px;
+  }
 }
 @media (max-width: 960px), (max-height: 620px) {
   .directory {

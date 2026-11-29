@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 
 import { Label } from '@/components/ui/Label'
+import { RollUp } from '@/components/ui/RollUp'
 import styles from './HowItWorks.module.css'
 
 const stages = [
@@ -131,17 +132,21 @@ export function HowItWorks() {
       <div className="container">
         <Label>How it works</Label>
         <div className={styles.heading}>
-          <h2 className={styles.title} id="how-title">
-            <span>Your cargo.</span>
-            <span>
-              In <em>expert hands.</em>
-            </span>
-          </h2>
-          <p className={styles.introduction}>
-            Technology does the repetitive work and spots problems early. Our people make the calls,
-            talk to you and fix things. This is how a sea freight import from China to Sydney works
-            with Whale, from quote to customs clearance and delivery.
-          </p>
+          <RollUp>
+            <h2 className={styles.title} id="how-title">
+              <span>Your cargo.</span>
+              <span>
+                In <em>expert hands.</em>
+              </span>
+            </h2>
+          </RollUp>
+          <RollUp delay={120}>
+            <p className={styles.introduction}>
+              Technology does the repetitive work and spots problems early. Our people make the
+              calls, talk to you and fix things. This is how a sea freight import from China to
+              Sydney works with Whale, from quote to customs clearance and delivery.
+            </p>
+          </RollUp>
         </div>
       </div>
       <div className={styles.scrollArea} ref={scrollArea}>

@@ -3,7 +3,7 @@ import Image from 'next/image'
 
 import { PageHero } from '@/components/sections/PageHero'
 import { Label } from '@/components/ui/Label'
-import { departments } from '@/content/team'
+import { departments, managingDirector } from '@/content/team'
 import styles from './team.module.css'
 
 export const metadata: Metadata = {
@@ -18,12 +18,35 @@ export default function TeamPage() {
       <PageHero
         eyebrow="Our people"
         title="Meet the Team"
-        lede="Ryan Cummings founded Whale Logistics Australia in Sydney in 2015. Today, as Managing Director, he leads the people who book your freight, clear it through customs and get it to your door."
+        lede="Meet the people who book your freight, clear it through customs and get it to your door."
       >
         <a className="btn btn--primary" href="#departments">
           Browse departments
         </a>
       </PageHero>
+      <section className={`container ${styles.leader}`} aria-labelledby="managing-director">
+        <Image
+          className={styles.leaderPortrait}
+          src={managingDirector.portrait}
+          width={600}
+          height={750}
+          sizes="(max-width: 860px) 90vw, (max-width: 1400px) 40vw, 500px"
+          alt="Ryan Cummings at the Whale Logistics office"
+        />
+        <div className={styles.leaderCopy}>
+          <Label>Our leadership</Label>
+          <h2 className={styles.leaderName} id="managing-director">
+            {managingDirector.name}
+          </h2>
+          <p className={styles.leaderRole}>{managingDirector.role}</p>
+          <p className={styles.leaderIntroduction}>{managingDirector.introduction}</p>
+          <div className={styles.leaderBiography}>
+            {managingDirector.biography.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </section>
       <div className={`container ${styles.directory}`} id="departments">
         <nav aria-label="Departments" className={styles.index}>
           <Label>Departments</Label>

@@ -5,10 +5,22 @@ type Department = {
   people: [name: string, role: string, portrait: string][]
 }
 
+export const managingDirector = {
+  name: 'Ryan Cummings',
+  role: 'Managing Director',
+  portrait: '/images/ryan.webp',
+  introduction:
+    'From Operations Clerk to Managing Director, Ryan has built his career around strong relationships and a clear ambition: to create a freight forwarder people want to work with, and work for.',
+  biography: [
+    'Ryan brings decades of freight forwarding experience across operations and sales, working with both local and multinational companies. His career has taken him across Australia, Europe, America and Asia, building lasting partnerships with customers and industry stakeholders.',
+    'He founded Whale Logistics Australia in Sydney in 2015. Today, he leads the business with the same ambition: to build a respected Australian brand, bring great people together and earn the trust of the customers who rely on Whale to move their freight.',
+  ],
+}
+
 export const departments: Department[] = [
   {
     id: 'executive',
-    name: 'Executive team',
+    name: 'Executive Team',
     people: [
       ['Adam Degnan', 'General Manager', 'adam-degnan.jpg'],
       ['Chris Toro', 'Commercial Manager', 'chris-toro.jpg'],
@@ -22,7 +34,7 @@ export const departments: Department[] = [
   },
   {
     id: 'customer-service',
-    name: 'Sales and customer service',
+    name: 'Sales And Customer Service',
     people: [
       ['Shaun Azzopardi', 'National Customer Service Manager', 'shaun-azzopardi.jpg'],
       ['Shannon Lawson', 'Key Account Manager', 'shannon-lawson.jpg'],
@@ -37,7 +49,7 @@ export const departments: Department[] = [
   },
   {
     id: 'international',
-    name: 'International customer service',
+    name: 'International Customer Service',
     people: [
       ['Julia Schwingel', 'International Customer Service Manager', 'julia-schwingel.jpg'],
       ['Thais Schwingel', 'Corporate Services Manager', 'thais-schwingel.jpg'],
@@ -54,12 +66,12 @@ export const departments: Department[] = [
   },
   {
     id: 'marine',
-    name: 'Marine logistics',
+    name: 'Marine Logistics',
     people: [['Lachmini Daehler', 'Marine Logistics Manager', 'lachmini-daehler.jpg']],
   },
   {
     id: 'systems',
-    name: 'Business systems',
+    name: 'Business Systems',
     people: [['Philip Lam', 'IT Manager', 'philip-lam.jpg']],
   },
   {

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ShippingGlobe } from '@/components/globe/ShippingGlobe'
 import { Label } from '@/components/ui/Label'
+import { RollUp } from '@/components/ui/RollUp'
 import { getTechnology } from '@/lib/cms'
 import styles from './Technology.module.css'
 
@@ -17,23 +18,29 @@ export async function Technology() {
         <ShippingGlobe />
         <div className={styles.copy}>
           <Label>{content.label}</Label>
-          <h2 id="tech-title" className="h2">
-            <em>{content.highlight}</em> {content.heading}
-          </h2>
-          <p className="lede">
-            {descriptionParts.map((part, index) =>
-              /^(shipment visibility|intelligent automation|ERP integration)$/i.test(part) ? (
-                <span key={`${part}-${index}`} className={styles.highlight}>
-                  {part}
-                </span>
-              ) : (
-                part
-              ),
-            )}
-          </p>
-          <Link className={'text-link ' + styles.cta} href="/technology">
-            {content.ctaLabel}
-          </Link>
+          <RollUp>
+            <h2 id="tech-title" className="h2">
+              <em>{content.highlight}</em> {content.heading}
+            </h2>
+          </RollUp>
+          <RollUp className={styles.descriptionReveal} delay={100}>
+            <p className="lede">
+              {descriptionParts.map((part, index) =>
+                /^(shipment visibility|intelligent automation|ERP integration)$/i.test(part) ? (
+                  <span key={`${part}-${index}`} className={styles.highlight}>
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
+            </p>
+          </RollUp>
+          <RollUp delay={180}>
+            <Link className={'text-link ' + styles.cta} href="/technology">
+              {content.ctaLabel}
+            </Link>
+          </RollUp>
           <ul className={styles.capabilities} aria-label="Technology capabilities">
             <li>
               <Image
