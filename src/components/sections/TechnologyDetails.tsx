@@ -1,9 +1,9 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { company, techTools } from '@/content/site'
 import { BlockIllustration } from '@/components/ui/BlockIllustration'
 import { Label } from '@/components/ui/Label'
-import { SlantFrame } from '@/components/ui/SlantFrame'
 import { WhaleMark } from '@/components/ui/WhaleMark'
 import styles from './TechnologyDetails.module.css'
 
@@ -95,13 +95,23 @@ export function TechnologyDetails() {
           >
             {index === techTools.length - 1 ? <WhaleMark /> : null}
             <div className={`container ${styles.moduleLayout}`}>
-              <SlantFrame
-                src={details.image}
-                alt={details.alt}
-                ratio="4 / 3"
+              {/* Inline position and ratio keep the fill image contained even before the CSS loads. */}
+              <div
                 className={styles.moduleImage}
-                sizes="(min-width: 1440px) 580px, (min-width: 800px) 44vw, 90vw"
-              />
+                style={{
+                  position: 'relative',
+                  aspectRatio: '4 / 3',
+                  overflow: 'hidden',
+                  borderRadius: 'var(--radius)',
+                }}
+              >
+                <Image
+                  src={details.image}
+                  alt={details.alt}
+                  fill
+                  sizes="(min-width: 1440px) 580px, (min-width: 800px) 44vw, 90vw"
+                />
+              </div>
               <div className={styles.moduleCopy}>
                 <BlockIllustration name={tool.icon} />
                 <h2 id={titleId} className="h2">

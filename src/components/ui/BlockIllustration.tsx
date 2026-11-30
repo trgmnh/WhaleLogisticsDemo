@@ -32,13 +32,6 @@ const artwork = {
       <path className="block-illustration__accent" d="M17 17h14m-14 5h10m-10 5h7" />
     </>
   ),
-  booking: (
-    <>
-      <rect x="9" y="7" width="30" height="25" rx="3" />
-      <path d="M9 15h30M17 4v6m14-6v6" />
-      <path className="block-illustration__accent" d="m19 23 4 4 7-7" />
-    </>
-  ),
   ship: (
     <>
       <path d="M7 22h34l-6 7H13l-6-7Zm5 0V14h20v8m-14-8V7h14v7m4 8V12h4v10" />
@@ -69,30 +62,6 @@ const artwork = {
       <path className="block-illustration__accent" d="M3 14h15M5 18h11m-9 4h7" />
     </>
   ),
-  alert: (
-    <>
-      <path d="M25 5c-6 0-10 4-10 10 0 5-1 8-5 11h30c-4-3-5-6-5-11 0-6-4-10-10-10Zm-4 25a4 4 0 0 0 8 0" />
-      <path className="block-illustration__accent" d="M9 7a13 13 0 0 0-4 9m35-9a13 13 0 0 1 4 9" />
-    </>
-  ),
-  automation: (
-    <>
-      <rect x="18" y="12" width="12" height="12" rx="2" />
-      <path d="M24 12V7m0 17v5M18 18h-8m20 0h8" />
-      <g className="block-illustration__accent">
-        <circle cx="24" cy="4.5" r="2.5" />
-        <circle cx="24" cy="31.5" r="2.5" />
-        <circle cx="7.5" cy="18" r="2.5" />
-        <circle cx="40.5" cy="18" r="2.5" />
-      </g>
-    </>
-  ),
-  capacity: (
-    <>
-      <path d="M7 7v24h35m-31-1v-9h6v9m4 0V16h6v14m4 0V11h6v19" />
-      <path className="block-illustration__accent" d="m12 16 9-6 5 1 9-7m-5 0h5v5" />
-    </>
-  ),
   mission: (
     <>
       <path d="M37 17a14 14 0 1 1-14-14 14 14 0 0 1 8 2.5M30 18a7 7 0 1 1-7-7" />
@@ -118,7 +87,65 @@ const artwork = {
   ),
 }
 
-export function BlockIllustration({ name }: { name: keyof typeof artwork }) {
+/**
+ * Technology set: big hollow outline icons, stroke only, in the Whale orange.
+ * Drawn on a 24×24 grid; stroke colour comes from the badge (orange).
+ */
+const badges = {
+  // Freight by Exception
+  alert: (
+    <>
+      <path d="M12 12 L19 7" />
+      <path d="M6.5 17.5a8 8 0 1 1 11 0" />
+      <circle cx="12" cy="12" r="1.8" strokeWidth="1.6" />
+    </>
+  ),
+  // Bookings Portal
+  booking: (
+    <>
+      <rect x="5" y="6" width="14" height="10" rx="1.8" />
+      <path d="M12 9.5v4.5M10 11.5l2-2 2 2" />
+      <path d="M9 19h6" />
+    </>
+  ),
+  // Automation in operations
+  automation: (
+    <>
+      <circle cx="12" cy="12" r="2.6" />
+      <path
+        d="M12 5.5v2.2M12 16.3v2.2M5.5 12h2.2M16.3 12h2.2M7.6 7.6l1.6 1.6M14.8 14.8l1.6 1.6M7.6 16.4l1.6-1.6M14.8 9.2l1.6-1.6"
+      />
+    </>
+  ),
+  // Capacity intelligence
+  capacity: (
+    <>
+      <path strokeWidth="2" d="M7 18v-4M12 18V9M17 18V6" />
+      <path strokeWidth="1.6" d="M5 20h14" />
+    </>
+  ),
+}
+
+type Name = keyof typeof artwork | keyof typeof badges
+
+export function BlockIllustration({ name }: { name: Name }) {
+  if (name in badges) {
+    return (
+      <span className="block-illustration block-illustration--badge" aria-hidden="true">
+        {/* Cropped to the 3–21 area the glyphs use, so they fill the box and align with the text. */}
+        <svg
+          viewBox="3 3 18 18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {badges[name as keyof typeof badges]}
+        </svg>
+      </span>
+    )
+  }
   return (
     <span className="block-illustration" aria-hidden="true">
       <svg
@@ -129,7 +156,7 @@ export function BlockIllustration({ name }: { name: keyof typeof artwork }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {artwork[name]}
+        {artwork[name as keyof typeof artwork]}
       </svg>
     </span>
   )

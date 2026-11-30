@@ -67,6 +67,7 @@
   margin-top: 40px;
 }
 .carouselFooter h3 {
+  color: var(--white);
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 2vw, 2rem);
   font-weight: 600;

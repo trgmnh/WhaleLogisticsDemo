@@ -27,9 +27,16 @@ export default function GlobeScene() {
 
     async function setup() {
       if (!element) return
-      const response = await fetch('/data/land-dots.json', { signal: abort.signal })
-      if (!response.ok) throw new Error('Globe land data unavailable')
-      const dots: number[][] = await response.json()
+      let dots: number[][]
+      try {
+        const response = await fetch('/data/land-dots.json', { signal: abort.signal })
+        if (!response.ok) throw new Error('Globe land data unavailable')
+        dots = await response.json()
+      } catch (error) {
+        // Unmounting (or Strict Mode's mount/unmount/mount) cancels the request on purpose.
+        if (abort.signal.aborted) return
+        throw error
+      }
       if (abort.signal.aborted) return
       const canvas = document.createElement('canvas')
       const webgl = canvas.getContext('webgl2', { alpha: true, antialias: true })
@@ -298,7 +305,7 @@ export default function GlobeScene() {
       if (!abort.signal.aborted) setReady(false)
     })
     return () => {
-      abort.abort()
+      abort.abort(new DOMException('Globe unmounted', 'AbortError'))
       dispose()
     }
   }, [])

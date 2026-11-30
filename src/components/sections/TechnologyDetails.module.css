@@ -69,8 +69,18 @@
   gap: clamp(40px, 7vw, 100px);
 }
 
+/* A plain rounded rectangle (no slant), same 4:3 ratio and radius as before. */
 .moduleImage {
+  position: relative;
   min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+
+.moduleImage img {
+  object-fit: cover;
 }
 
 .moduleCopy {
@@ -99,13 +109,25 @@
   display: grid;
   gap: 14px;
   margin-top: 28px;
-  padding-left: 20px;
-  list-style: disc;
+  padding-left: 0;
+  list-style: none;
   color: var(--mist);
 }
 
-.points li::marker {
-  color: var(--orange);
+/* Bullets: the small orange whale tail from the section labels. */
+.points li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.points li::before {
+  position: absolute;
+  top: 0.33em; /* centres the 16px icon on the first 1.6 line-height line */
+  left: 0;
+  width: 16px;
+  height: 16px;
+  content: '';
+  background: url('/brand/tail.png') center / contain no-repeat;
 }
 
 @media (max-width: 799px) {

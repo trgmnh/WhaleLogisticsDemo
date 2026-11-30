@@ -142,6 +142,11 @@ h1 {
 h2 {
   font-weight: 800;
 }
+/* Dark sections: headings take the section's white text instead of the navy above.
+   :where() keeps this at element specificity, so any component colour still wins. */
+:where(.section--navy, .section--blue, .site-footer, .mobile-menu) :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+}
 h1 em,
 h2 em {
   color: var(--orange);
@@ -1142,6 +1147,26 @@ h2 em {
 }
 .block-illustration__accent {
   stroke: var(--orange);
+}
+/* Technology features: a big hollow orange outline icon, no tile behind it. */
+.block-illustration--badge {
+  width: 64px;
+  height: 64px;
+  place-items: start;
+  border-radius: 0;
+  color: var(--orange);
+  background: none;
+}
+.block-illustration--badge svg {
+  width: 64px;
+  height: 64px;
+}
+@media (max-width: 760px) {
+  .block-illustration--badge,
+  .block-illustration--badge svg {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 /* ==========================================================================
